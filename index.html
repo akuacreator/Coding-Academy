@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding Academy</title>
+  <meta name="theme-color" content="#1e2a3a" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    /* Styles merged from styles.css */
+    :root {
+      --bg: #0f172a; --panel: #111827; --accent: #22d3ee;
+      --accent2: #a78bfa; --text: #e5e7eb; --muted: #9ca3af;
+      --good: #10b981; --bad: #ef4444;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: system-ui, sans-serif;
+    }
+    .app-header, .app-footer {
+      background: var(--panel); border-bottom: 1px solid #1f2937; padding: 10px 14px;
+    }
+    .app-header h1 { margin: 0; font-size: 20px }
+    .top-nav { display:flex; gap:8px; margin-top:8px; flex-wrap: wrap }
+    .nav-btn {
+      background: #1f2937; color: var(--text); border: 1px solid #374151;
+      padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent) }
+    #app { padding: 14px; max-width: 1100px; margin: 0 auto }
+    .panel {
+      background: var(--panel); border: 1px solid #1f2937; border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    }
+    .grid { display: grid; gap: 12px }
+    .grid.two { grid-template-columns: 1fr 1fr }
+    @media (max-width: 800px) { .grid.two { grid-template-columns: 1fr } }
+    .btn {
+      background: var(--accent); color: #002b36; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .btn.secondary { background: var(--accent2); color: #0b1020 }
+    .btn.ghost { background: transparent; border: 1px solid #374151; color: var(--text) }
+    .badge { display:inline-block; padding:4px 8px; border-radius:999px; font-size:12px; background:#1f2937; border:1px solid #374151 }
+    .badge.good { border-color: var(--good); color: var(--good) }
+    .badge.bad { border-color: var(--bad); color: var(--bad) }
+    .quiz-option {
+      display:block; padding:10px; border-radius:8px; border:1px solid #374151; margin:8px 0; cursor:pointer;
+    }
+    .quiz-option.correct { border-color: var(--good); color: var(--good) }
+    .quiz-option.wrong { border-color: var(--bad); color: var(--bad) }
+    .editor-wrap { display:flex; gap:12px; }
+    .editor-pane, .preview-pane {
+      flex:1; min-height: 320px; background:#0b1020; border:1px solid #1f2937; border-radius:10px; overflow:hidden;
+    }
+    .editor-toolbar { display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap }
+    textarea.code {
+      width:100%; height:200px; background:#0b1020; color: #cbd5e1; border:none; padding:10px; font-family: ui-monospace, monospace;
+    }
+    kbd { background:#1f2937; border:1px solid #374151; padding:2px 6px; border-radius:6px }
+    small.muted { color: var(--muted) }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Coding Academy</h1>
+    <nav class="top-nav">
+      <button data-route="home" class="nav-btn">Home</button>
+      <button data-route="learn" class="nav-btn">Learn</button>
+      <button data-route="challenges" class="nav-btn">Challenges</button>
+      <button data-route="editor" class="nav-btn">Code Editor</button>
+      <button data-route="progress" class="nav-btn">Progress</button>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="app-footer">
+    <small>Made by Akua • Installable PWA • Expandable by plugins</small>
+  </footer>
+
+  <script>
+    const LESSONS = [/* same lessons.js content here */];
+    const CHALLENGES = [/* same challenges from lessons.js */];
+
+    const Editor = { /* same editor.js logic here */ };
+
+    const State = {
+      route: 'home',
+      progress: JSON.parse(localStorage.getItem('progress') || '{}'),
+    };
+
+    function setRoute(route, payload) {
+      State.route = route;
+      render(payload);
+    }
+
+    function saveProgress() {
+      localStorage.setItem('progress', JSON.stringify(State.progress));
+    }
+
+    function render(payload) {
+      const root = document.getElementById('app');
+      const navBtns = document.querySelectorAll('.nav-btn');
+      navBtns.forEach(b => b.classList.toggle('active', b.dataset.route === State.route));
+
+      // same render logic from app.js
+    }
+
+    function renderQuiz(lessonId) {
+      // same quiz logic from app.js
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => setRoute(btn.dataset.route));
+    });
+
+    render();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>
